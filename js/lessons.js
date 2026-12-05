@@ -202,7 +202,6 @@ const Lessons = (() => {
     function drawBuild(){
       ch.innerHTML = `
         <h3>${t('l4.c.t')}</h3><p class="c-sub">${t('l4.c.sub')}</p>
-        ${mapSVG(null)}
         <div class="tile-row" id="l4-cards"></div>
         <div class="seq-slots" id="l4-route"></div>
         <div class="challenge-actions">${btn('btn-primary','run','l4-run')}${btn('btn-ghost','reset','l4-reset')}</div>

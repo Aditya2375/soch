@@ -1,5 +1,5 @@
 /* Soch service worker — cache-first, fully offline after first load. */
-const CACHE = 'soch-v1';
+const CACHE = 'soch-v2';
 const ASSETS = [
   './', './index.html', './css/style.css',
   './js/i18n.js', './js/engine.js', './js/lessons.js', './js/quiz.js', './js/app.js',

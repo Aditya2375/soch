@@ -82,6 +82,8 @@ const Lessons = (() => {
     { seq: ['•','• •','• • •','• • • •'], opts: ['• • • • •','• • •','• •','• • • • • •'], ans: 0 },
     { seq: ['↑','→','↓','←','↑'], opts: ['→','↓','↑','←'], ans: 0 }
   ];
+  const SQ = {'🟥':'#D64545','🟦':'#1B5FB0','🟨':'#F2B705','🟩':'#2E9E5B'};
+  const glyph = (g) => SQ[g] ? `<span class="sq" style="background:${SQ[g]}"></span>` : esc(g);
   function renderL2(host) {
     host.innerHTML = shell('patterns','l2.tag','l2.title','l2.story');
     const ch = $('#ch-patterns', host);
@@ -91,7 +93,7 @@ const Lessons = (() => {
       ch.innerHTML = `
         <h3>${t('l2.c.t')} <span class="quiz-count">${round+1} / ${ROUNDS.length}</span></h3>
         <p class="c-sub">${t('l2.c.sub')}</p>
-        <div class="tile-row">${r.seq.map(s=>`<span class="tile" style="cursor:default" tabindex="-1">${s}</span>`).join('')}
+        <div class="tile-row">${r.seq.map(s=>`<span class="tile" style="cursor:default" tabindex="-1">${glyph(s)}</span>`).join('')}
           <span class="tile ghost" tabindex="-1">?</span></div>
         <div class="tile-row" id="l2-opts"></div>
         <div class="feedback"></div>`;
@@ -99,7 +101,7 @@ const Lessons = (() => {
       const row = $('#l2-opts', ch);
       opts.forEach(({o, c}) => {
         const b = document.createElement('button');
-        b.type='button'; b.className='tile'; b.textContent = o;
+        b.type='button'; b.className='tile'; b.innerHTML = glyph(o); b.setAttribute('aria-label', SQ[o] ? ({'🟥':'red','🟦':'blue','🟨':'yellow','🟩':'green'})[o] : o); b.dataset.g = o;
         b.addEventListener('click', () => {
           if (c) {
             b.classList.add('correct');
@@ -196,7 +198,7 @@ const Lessons = (() => {
       }
       const [hr,hc] = GRID.home, [sr,sc] = GRID.school;
       s += `<circle cx="${hc*cell+cell/2}" cy="${hr*cell+cell/2}" r="11" fill="#1B2A6B"/>`;
-      s += `<text x="${sc*cell+cell/2}" y="${sr*cell+cell/2+10}" font-size="26" text-anchor="middle">🚩</text>`;
+      s += `<text x="${sc*cell+cell/2}" y="${sr*cell+cell/2+10}" font-size="26" text-anchor="middle"></text><path d="M${sc*cell+cell/2-8} ${sr*cell+cell/2+14} V${sr*cell+cell/2-14} L${sc*cell+cell/2+14} ${sr*cell+cell/2-7} L${sc*cell+cell/2-8} ${sr*cell+cell/2}" fill="#D64545" stroke="#1B2A6B" stroke-width="3" stroke-linejoin="round"/>`;
       return s + '</svg>';
     }
     function drawBuild(){
@@ -215,7 +217,7 @@ const Lessons = (() => {
         cards.appendChild(b);
       });
       function drawRoute(){
-        routeEl.innerHTML = route.map((m,i)=>`<span class="slot filled"><span class="slot-n">${i+1}</span>${moveLabel(m)}${i===0?' 📌':''}</span>`).join('');
+        routeEl.innerHTML = route.map((m,i)=>`<span class="slot filled"><span class="slot-n">${i+1}</span>${moveLabel(m)}${i===0?' •':''}</span>`).join('');
       }
       drawRoute();
       $('#l4-reset', ch).addEventListener('click', () => { route=['R']; drawRoute(); $('#l4-map-live',ch).innerHTML = mapSVG(null); feedbackEl(ch).className='feedback'; });

@@ -102,9 +102,11 @@ const Quiz = (() => {
       f.className = 'feedback show ' + (ok?'good':'bad');
       f.textContent = ok ? t('quiz.correct') : t('quiz.wrong');
       renderMastery();
-      const btnEl = $('#q-check', card);
+      const oldBtn = $('#q-check', card);
+      const btnEl = oldBtn.cloneNode(false);
       btnEl.textContent = t('quiz.next'); btnEl.disabled = false;
-      btnEl.onclick = () => { current = null; next(); render(); };
+      oldBtn.replaceWith(btnEl);
+      btnEl.addEventListener('click', () => { current = null; next(); render(); });
       if (Engine.allMastered()) { setTimeout(()=>{ current=null; render(); }, 900); }
     });
   }

@@ -4,7 +4,6 @@
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   let lang = Engine.get().lang || 'en';
   window.t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
-  window.sochan = (html) => html; // marker: strings already escaped where needed
 
   function applyLang() {
     document.documentElement.lang = lang;

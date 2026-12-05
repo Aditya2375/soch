@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Soch — Learn to Think Like a Computer</title>
+<meta name="description" content="Soch is a free, offline-first web app that teaches computational thinking to first-generation learners — in English and Hindi, on any phone, with no sign-up.">
+<meta name="theme-color" content="#FBF6EC">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<header class="topbar" id="top">
+  <a class="brand" href="#top" aria-label="Soch home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/><circle cx="16" cy="16" r="4.5" fill="currentColor"/></svg>
+    <span class="brand-word">Soch<span class="brand-dev">सोच</span></span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#lesson-decomposition" data-i18n="nav.1">Decompose</a>
+    <a href="#lesson-patterns" data-i18n="nav.2">Patterns</a>
+    <a href="#lesson-abstraction" data-i18n="nav.3">Abstraction</a>
+    <a href="#lesson-algorithms" data-i18n="nav.4">Algorithms</a>
+    <a href="#practice" data-i18n="nav.5">Practice</a>
+  </nav>
+  <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language / भाषा बदलें">
+    <span class="lang-opt" data-lang="en">EN</span><span class="lang-sep">/</span><span class="lang-opt" data-lang="hi">हिं</span>
+  </button>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker" data-i18n="hero.kicker">Free · Offline · English + हिन्दी</p>
+    <h1 class="hero-title">
+      <span class="line" data-i18n="hero.t1">Learn to think</span>
+      <span class="line accent" data-i18n="hero.t2">like a computer.</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">Computational thinking for everyone — taught through chai stalls, rangoli, auto-rickshaws and tiffin runs. No sign-up. No data leaves your phone. Works without internet after the first visit.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#lesson-decomposition" data-i18n="hero.cta1">Start learning</a>
+      <a class="btn btn-ghost" href="#how" data-i18n="hero.cta2">How it works</a>
+    </div>
+    <ul class="hero-facts">
+      <li><strong data-i18n="hero.f1n">4</strong> <span data-i18n="hero.f1">thinking skills</span></li>
+      <li><strong data-i18n="hero.f2n">2</strong> <span data-i18n="hero.f2">languages</span></li>
+      <li><strong data-i18n="hero.f3n">0</strong> <span data-i18n="hero.f3">accounts, ads, cost</span></li>
+    </ul>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 360 300" class="rangoli-hero">
+      <g fill="none" stroke="#1B2A6B" stroke-width="2.5">
+        <circle cx="180" cy="150" r="118" opacity=".25"/>
+        <circle cx="180" cy="150" r="86" opacity=".5"/>
+        <circle cx="180" cy="150" r="54"/>
+      </g>
+      <g id="rangoli-petals"></g>
+      <circle cx="180" cy="150" r="14" fill="#F2A007"/>
+      <circle cx="180" cy="150" r="6" fill="#D64541"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="section" id="how">
+  <div class="section-head">
+    <p class="eyebrow" data-i18n="how.eyebrow">Why this exists</p>
+    <h2 data-i18n="how.title">The one skill behind every computer class</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="how.p1">Before anyone writes a line of code, they need to know how to think: break big problems into small ones, spot patterns, keep only what matters, and write steps a machine can follow. Researchers call this <em>computational thinking</em>. Schools that teach it early give students a permanent head start — but most of those lessons assume fast internet, a laptop, and strong English.</p>
+    <p data-i18n="how.p2">Soch removes all three assumptions. Every lesson is a story from daily life, every practice question adapts to how you're doing, and the whole app fits in less data than a single photo.</p>
+  </div>
+  <div class="pillar-grid" id="pillar-grid"></div>
+</section>
+
+<!-- ============ LESSONS (JS builds the interactive parts into these) ============ -->
+<section class="section lesson" id="lesson-decomposition" data-skill="decomposition"></section>
+<section class="section lesson" id="lesson-patterns" data-skill="patterns"></section>
+<section class="section lesson" id="lesson-abstraction" data-skill="abstraction"></section>
+<section class="section lesson" id="lesson-algorithms" data-skill="algorithms"></section>
+
+<!-- ============ PRACTICE ============ -->
+<section class="section" id="practice">
+  <div class="section-head">
+    <p class="eyebrow" data-i18n="practice.eyebrow">Adaptive practice</p>
+    <h2 data-i18n="practice.title">Questions that meet you where you are</h2>
+    <p class="section-sub" data-i18n="practice.sub">A small mastery engine watches which ideas are solid and which need another look, then picks your next question. Nothing is uploaded — your progress lives only on this device.</p>
+  </div>
+  <div class="mastery-panel" id="mastery-panel"></div>
+  <div class="quiz-card" id="quiz-card"></div>
+</section>
+
+<!-- ============ CERTIFICATE ============ -->
+<section class="section" id="certificate">
+  <div class="section-head">
+    <p class="eyebrow" data-i18n="cert.eyebrow">Your proof</p>
+    <h2 data-i18n="cert.title">The Pathfinder Card</h2>
+    <p class="section-sub" data-i18n="cert.sub">Finish all four lessons and reach mastery in practice to unlock a card you can save and show a teacher, parent or friend.</p>
+  </div>
+  <div class="cert-area" id="cert-area"></div>
+</section>
+
+<!-- ============ FOR TEACHERS ============ -->
+<section class="section" id="teachers">
+  <div class="section-head">
+    <p class="eyebrow" data-i18n="teach.eyebrow">For teachers</p>
+    <h2 data-i18n="teach.title">One phone can teach a whole class</h2>
+  </div>
+  <div class="prose">
+    <p data-i18n="teach.p1">Soch works fully offline after one load, so a teacher can open it once on any phone or school computer and run it all period with no connection. Project it, pass it around, or let students share one device — every lesson resets with a tap. Nothing is tracked, so it is safe for young students and needs no permission slips.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-brand">Soch · <span data-i18n="footer.tag">think first, code next</span></p>
+    <p class="footer-note" data-i18n="footer.note">Free and open source (MIT / Apache-2.0). No tracking, no accounts, no data leaves your device.</p>
+    <p class="footer-meta"><a href="https://github.com/Aditya2375/soch">Source</a></p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
